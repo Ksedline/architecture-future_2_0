@@ -1,0 +1,94 @@
+@startuml roadmap.puml
+
+!theme plain
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+title Роадмап технологических изменений
+
+package "Этап 1: Инфраструктура" as stage1 {
+    rectangle "Kafka кластеры" as kafka
+    rectangle "Мониторинг (Prometheus + Grafana)" as monitoring
+    rectangle "Логирование (ELK)" as logging
+    rectangle "Аутентификация (Keycloak)" as auth
+}
+
+package "Этап 2: Домены" as stage2 {
+    rectangle "Медицинский домен (PostgreSQL)" as medical
+    rectangle "Финансовый домен (PostgreSQL)" as financial
+    rectangle "API для доменов" as api
+    rectangle "Событийная архитектура" as events
+}
+
+package "Этап 3: Витрина данных" as stage3 {
+    rectangle "BI-портал (React + Node.js)" as bi
+    rectangle "Интеграция с Data Lake" as integration
+    rectangle "Кеширование (Redis)" as cache
+    rectangle "Права доступа" as access
+}
+
+package "Этап 4: Data Lake" as stage4 {
+    rectangle "Data Lake (Apache Iceberg)" as datalake
+    rectangle "Обработка данных (Spark)" as spark
+    rectangle "ETL-процессы" as etl
+    rectangle "Каталог данных" as catalog
+}
+
+package "Этап 5: Миграция данных" as stage5 {
+    rectangle "Миграция медицинских данных" as med_migration
+    rectangle "Миграция финансовых данных" as fin_migration
+    rectangle "Синхронизация систем" as sync
+    rectangle "Тестирование" as testing
+}
+
+package "Этап 6: Оптимизация" as stage6 {
+    rectangle "Оптимизация запросов" as optimize
+    rectangle "Настройка алертов" as alerts
+    rectangle "Документирование" as docs
+    rectangle "Обучение команд" as training
+}
+
+stage1 --> stage2
+stage2 --> stage3
+stage3 --> stage4
+stage4 --> stage5
+stage5 --> stage6
+
+note right of stage1
+**Команды**: DevOps
+**Ресурсы**: 3-4 инженера
+**Время**: 1-2 месяца
+end note
+
+note right of stage2
+**Команды**: Backend, Data Engineers
+**Ресурсы**: 6-8 разработчиков
+**Время**: 3-4 месяца
+end note
+
+note right of stage3
+**Команды**: Frontend, BI
+**Ресурсы**: 4-5 разработчиков
+**Время**: 2-3 месяца
+end note
+
+note right of stage4
+**Команды**: Data Engineers, Data Scientists
+**Ресурсы**: 3-4 специалиста
+**Время**: 2-3 месяца
+end note
+
+note right of stage5
+**Команды**: Data Engineers, QA
+**Ресурсы**: 2-3 специалиста
+**Время**: 1-2 месяца
+end note
+
+note right of stage6
+**Команды**: DevOps, Data Engineers
+**Ресурсы**: 2-3 специалиста
+**Время**: 1 месяц
+end note
+
+@enduml 

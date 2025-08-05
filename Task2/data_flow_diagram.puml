@@ -1,0 +1,67 @@
+@startuml data_flow_diagram.puml
+
+title Data Flow Diagram - Потоки данных между доменами
+
+!define RECTANGLE class
+
+package "Медицинский домен" {
+    [Медицинские API] as medical_api
+    [Медицинская БД] as medical_db
+    [ИИ-сервисы] as ai_services
+}
+
+package "Финансовый домен" {
+    [Финтех API] as fintech_api
+    [Финансовая БД] as fintech_db
+}
+
+package "Домен аналитики" {
+    [Data Lake] as data_lake
+    [Analytics Engine] as analytics_engine
+    [BI Portal] as bi_portal
+    [Cache Layer] as cache_layer
+}
+
+package "Домен интеграций" {
+    [Message Broker] as kafka
+    [Integration Gateway] as gateway
+}
+
+package "Инфраструктура" {
+    [Monitoring] as monitoring
+    [Logging] as logging
+    [Auth Service] as auth
+}
+
+' Потоки данных
+medical_api --> medical_db : Медицинские данные
+medical_api --> kafka : Медицинские события
+medical_db --> ai_services : Данные для анализа
+ai_services --> kafka : Результаты анализа
+
+fintech_api --> fintech_db : Финансовые данные
+fintech_api --> kafka : Финансовые события
+
+kafka --> analytics_engine : Потоковая обработка
+analytics_engine --> data_lake : Обработанные данные
+data_lake --> analytics_engine : Исторические данные
+analytics_engine --> cache_layer : Кеширование результатов
+cache_layer --> bi_portal : Быстрые запросы
+data_lake --> bi_portal : Аналитические данные
+
+gateway --> medical_api : Внешние запросы
+gateway --> fintech_api : Внешние запросы
+
+auth --> medical_api : Проверка прав
+auth --> fintech_api : Проверка прав
+auth --> bi_portal : Проверка прав
+
+monitoring --> medical_api : Метрики
+monitoring --> fintech_api : Метрики
+monitoring --> bi_portal : Метрики
+
+logging --> medical_api : Логи
+logging --> fintech_api : Логи
+logging --> bi_portal : Логи
+
+@enduml
