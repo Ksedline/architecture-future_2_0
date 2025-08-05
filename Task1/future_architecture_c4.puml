@@ -1,0 +1,62 @@
+@startuml future_architecture_c4.puml
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+LAYOUT_WITH_LEGEND()
+
+title Архитектура компании "Будущее 2.0" через год
+
+Person(business_user, "Бизнес-пользователь", "Сотрудники компании, которым нужны отчеты и аналитика")
+
+System_Boundary(c1, "Домен: Медицинские сервисы") {
+    Container(medical_api, "Medical API", "REST API", "Обработка медицинских данных, управление пациентами")
+    Container(medical_db, "Medical Database", "PostgreSQL", "Медицинские карты, истории болезней")
+    Container(ai_services, "AI Services", "Python", "ИИ-сервисы для анализа медицинских данных")
+}
+
+System_Boundary(c2, "Домен: Финансовые сервисы") {
+    Container(fintech_api, "Fintech API", "REST API", "Банковские операции, кредиты, счета")
+    Container(fintech_db, "Financial Database", "PostgreSQL", "Финансовые данные, транзакции")
+}
+
+System_Boundary(c3, "Домен: Аналитика и отчетность") {
+    Container(data_lake, "Data Lake", "Apache Iceberg", "Централизованное хранилище данных")
+    Container(analytics_engine, "Analytics Engine", "Apache Spark", "Обработка и трансформация данных")
+    Container(bi_portal, "BI Portal", "React + Node.js", "Портал самообслуживания для создания отчетов")
+    Container(cache_layer, "Cache Layer", "Redis", "Кеширование часто используемых данных")
+}
+
+System_Boundary(c4, "Домен: Интеграции") {
+    Container(message_broker, "Message Broker", "Apache Kafka", "Асинхронная передача данных между доменами")
+    Container(integration_gateway, "Integration Gateway", "API Gateway", "Единая точка входа для внешних интеграций")
+}
+
+System_Boundary(c5, "Домен: Инфраструктура") {
+    Container(monitoring, "Monitoring", "Prometheus + Grafana", "Мониторинг и алертинг")
+    Container(logging, "Logging", "ELK Stack", "Централизованное логирование")
+    Container(auth_service, "Auth Service", "Keycloak", "Аутентификация и авторизация")
+}
+
+Rel(business_user, bi_portal, "Создает отчеты и аналитику", "HTTPS")
+Rel(bi_portal, analytics_engine, "Запрашивает обработанные данные", "REST API")
+Rel(bi_portal, cache_layer, "Кеширует результаты", "Redis Protocol")
+Rel(analytics_engine, data_lake, "Читает и записывает данные", "SQL/Parquet")
+Rel(medical_api, medical_db, "Управляет медицинскими данными", "SQL")
+Rel(fintech_api, fintech_db, "Управляет финансовыми данными", "SQL")
+Rel(ai_services, medical_db, "Анализирует медицинские данные", "SQL")
+Rel(medical_api, message_broker, "Публикует события", "Kafka Protocol")
+Rel(fintech_api, message_broker, "Публикует события", "Kafka Protocol")
+Rel(message_broker, analytics_engine, "Потоковая обработка данных", "Kafka Protocol")
+Rel(integration_gateway, medical_api, "Маршрутизация запросов", "REST API")
+Rel(integration_gateway, fintech_api, "Маршрутизация запросов", "REST API")
+Rel(auth_service, bi_portal, "Проверяет права доступа", "OAuth2")
+Rel(auth_service, medical_api, "Проверяет права доступа", "OAuth2")
+Rel(auth_service, fintech_api, "Проверяет права доступа", "OAuth2")
+Rel(monitoring, bi_portal, "Собирает метрики", "Prometheus")
+Rel(monitoring, medical_api, "Собирает метрики", "Prometheus")
+Rel(monitoring, fintech_api, "Собирает метрики", "Prometheus")
+Rel(logging, bi_portal, "Собирает логи", "HTTP")
+Rel(logging, medical_api, "Собирает логи", "HTTP")
+Rel(logging, fintech_api, "Собирает логи", "HTTP")
+
+@enduml

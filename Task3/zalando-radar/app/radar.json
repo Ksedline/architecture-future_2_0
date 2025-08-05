@@ -1,0 +1,204 @@
+{
+  "entries": [
+    {
+      "quadrant": "data-platforms",
+      "ring": "hold",
+      "label": "Microsoft SQL Server 2008",
+      "active": true,
+      "moved": 0,
+      "description": "Устаревшая СУБД, требует миграции на современные решения"
+    },
+    {
+      "quadrant": "data-platforms",
+      "ring": "assess",
+      "label": "Apache Kafka",
+      "active": true,
+      "moved": 0,
+      "description": "Платформа потоковой обработки данных для интеграции доменов"
+    },
+    {
+      "quadrant": "data-platforms",
+      "ring": "trial",
+      "label": "Apache Spark",
+      "active": true,
+      "moved": 0,
+      "description": "Обработка больших данных для аналитики"
+    },
+    {
+      "quadrant": "data-platforms",
+      "ring": "adopt",
+      "label": "PostgreSQL",
+      "active": true,
+      "moved": 0,
+      "description": "Современная СУБД для доменных баз данных"
+    },
+    {
+      "quadrant": "data-platforms",
+      "ring": "assess",
+      "label": "Apache Druid",
+      "active": true,
+      "moved": 0,
+      "description": "OLAP база данных для аналитики в реальном времени"
+    },
+    {
+      "quadrant": "data-platforms",
+      "ring": "trial",
+      "label": "ClickHouse",
+      "active": true,
+      "moved": 0,
+      "description": "Высокопроизводительная аналитическая СУБД"
+    },
+    {
+      "quadrant": "integration-and-apis",
+      "ring": "hold",
+      "label": "Apache Camel",
+      "active": true,
+      "moved": 0,
+      "description": "Устаревшая шина данных, требует замены"
+    },
+    {
+      "quadrant": "integration-and-apis",
+      "ring": "assess",
+      "label": "Apache Pulsar",
+      "active": true,
+      "moved": 0,
+      "description": "Современная платформа обмена сообщениями"
+    },
+    {
+      "quadrant": "integration-and-apis",
+      "ring": "trial",
+      "label": "gRPC",
+      "active": true,
+      "moved": 0,
+      "description": "Высокопроизводительный RPC для межсервисного взаимодействия"
+    },
+    {
+      "quadrant": "integration-and-apis",
+      "ring": "adopt",
+      "label": "REST API",
+      "active": true,
+      "moved": 0,
+      "description": "Стандартный подход к API для интеграции доменов"
+    },
+    {
+      "quadrant": "integration-and-apis",
+      "ring": "assess",
+      "label": "GraphQL",
+      "active": true,
+      "moved": 0,
+      "description": "Гибкий API для витрины данных"
+    },
+    {
+      "quadrant": "ai-and-analytics",
+      "ring": "adopt",
+      "label": "Python ML",
+      "active": true,
+      "moved": 0,
+      "description": "Существующие ИИ-сервисы на Python"
+    },
+    {
+      "quadrant": "ai-and-analytics",
+      "ring": "assess",
+      "label": "Apache Airflow",
+      "active": true,
+      "moved": 0,
+      "description": "Оркестрация ETL процессов для аналитики"
+    },
+    {
+      "quadrant": "ai-and-analytics",
+      "ring": "trial",
+      "label": "Apache Superset",
+      "active": true,
+      "moved": 0,
+      "description": "Платформа для создания дашбордов и витрины данных"
+    },
+    {
+      "quadrant": "ai-and-analytics",
+      "ring": "assess",
+      "label": "Jupyter Notebooks",
+      "active": true,
+      "moved": 0,
+      "description": "Интерактивная аналитика для исследователей"
+    },
+    {
+      "quadrant": "ai-and-analytics",
+      "ring": "hold",
+      "label": "Power BI",
+      "active": true,
+      "moved": 0,
+      "description": "Устаревшая BI система, требует замены"
+    },
+    {
+      "quadrant": "development-and-operations",
+      "ring": "adopt",
+      "label": "Golang",
+      "active": true,
+      "moved": 0,
+      "description": "Язык для финтех-сервисов"
+    },
+    {
+      "quadrant": "development-and-operations",
+      "ring": "adopt",
+      "label": "Java",
+      "active": true,
+      "moved": 0,
+      "description": "Язык для финтех-сервисов"
+    },
+    {
+      "quadrant": "development-and-operations",
+      "ring": "hold",
+      "label": "Power Builder",
+      "active": true,
+      "moved": 0,
+      "description": "Устаревший интерфейс, требует замены"
+    },
+    {
+      "quadrant": "development-and-operations",
+      "ring": "assess",
+      "label": "Docker",
+      "active": true,
+      "moved": 0,
+      "description": "Контейнеризация для микросервисов"
+    },
+    {
+      "quadrant": "development-and-operations",
+      "ring": "assess",
+      "label": "Kubernetes",
+      "active": true,
+      "moved": 0,
+      "description": "Оркестрация контейнеров"
+    },
+    {
+      "quadrant": "development-and-operations",
+      "ring": "trial",
+      "label": "React",
+      "active": true,
+      "moved": 0,
+      "description": "Современный фронтенд для витрины данных"
+    },
+    {
+      "quadrant": "development-and-operations",
+      "ring": "assess",
+      "label": "GitLab CI/CD",
+      "active": true,
+      "moved": 0,
+      "description": "Автоматизация процессов разработки"
+    },
+    {
+      "quadrant": "development-and-operations",
+      "ring": "assess",
+      "label": "Prometheus",
+      "active": true,
+      "moved": 0,
+      "description": "Мониторинг и метрики"
+    },
+    {
+      "quadrant": "development-and-operations",
+      "ring": "assess",
+      "label": "Grafana",
+      "active": true,
+      "moved": 0,
+      "description": "Визуализация метрик и дашборды"
+    }
+  ]
+} 
